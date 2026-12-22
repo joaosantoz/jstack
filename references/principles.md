@@ -14,7 +14,7 @@ Apply before writing logic. Settle core types, data structures, ownership bounda
 When a new requirement fights the existing design, stop bolting on special cases. Redesign as if the requirement had been foundational from day one, scoped cleanly to the module boundary.
 
 ### Attack the Premise
-When two or more fixes sharing one assumption fail the same check, stop patching. Write the hidden premise down explicitly and test it directly against runtime state or source before writing another line of code.
+When two or more fixes sharing one assumption fail the same check, stop patching. Write the hidden premise down explicitly, pick an observation that would differ if it were false, and test it directly against runtime state or source before writing another line of code.
 
 ### Subtract Before You Add
 Before adding a new path, refactor, or contract, remove dead code, redundant validators, stale references, and one-caller wrappers in scope. Build on the simpler base.
@@ -37,7 +37,7 @@ Concentrate validation, auth, parsing, and error translation at system boundarie
 Make illegal states unrepresentable. Reuse existing domain types, parse external input at boundaries, handle enum variants exhaustively, and derive generated clients/contracts from their OpenAPI/schema source rather than hand-editing them.
 
 ### Make Operations Idempotent
-Design retries, upserts, migrations, and scripts so partial prior runs converge to the same final state without duplicating rows, corrupting state, or leaking side effects.
+Design retries, upserts, migrations, and scripts so partial prior runs converge to the same final state without duplicating rows, corrupting state, or leaking side effects. Ask what happens if the last run died at each step, and make leftover locks and temporary files recognizable as stale.
 
 ### Migrate Callers Then Delete Legacy APIs
 When reshaping an internal API, migrate callers and delete the old API in the same wave when deployment order allows. Avoid permanent compatibility shims. Before removing a dependency, check for code that loads it by name at runtime.
@@ -48,19 +48,19 @@ When concurrent actors write to the same file, branch, worktree, or record, elim
 ## Verification
 
 ### Prove It Works
-Verify against the real artifact before calling work done: run the narrow tests, contract checks, repository formatter, module build/health checks, and inspect the actual diff. Proxies ("it compiles", cached output, self-reports) do not count.
+Verify against the real artifact before calling work done: run the narrow tests, contract checks, repository formatter, module build/health checks, and inspect the actual diff. When behavior changes, exercise it in the running product (`verify-app`). When a check fails, or passes too easily, test the check first. An inconclusive result is not a pass. Proxies ("it compiles", cached output, self-reports) do not count.
 
 ### Fix Root Causes
-Trace each symptom back to the first place the system made a wrong decision and fix it there. Ask whether the failing state is legitimate. Adding a null check or fallback for an impossible state hides the defect instead of fixing it.
+Trace each symptom back to the first place the system made a wrong decision and fix it there. Ask whether the failing state is legitimate. Adding a null check or fallback for an impossible state hides the defect instead of fixing it. So do retries, clamps and swallowed errors. Search for the same fault elsewhere.
 
 ### Sequence Verifiable Units
 Break multi-step work into small vertical units where each unit ends in a verified green state. For bug fixes, land the failing repro test before the fix when a cheap local test path exists.
 
 ### Test Behavior, Not Implementation
-Assert observable outputs, contracts, permissions, defaults, unknown-resource errors, and failure paths. A good test fails when user-visible behavior breaks and stays green when internals are refactored.
+Assert observable outputs, contracts, permissions, defaults, unknown-resource errors, and failure paths. A good test fails when user-visible behavior breaks and stays green when internals are refactored. Imagine breaking the behavior: the test must fail. Take expected values from the requirement, never from the code under test. Pair a "never happens" test with a case where it does happen.
 
 ### Explain the Number
-Before trusting, reporting, or acting on any latency, throughput, memory, or benchmark number: identify the actual limiter, verify repeat runs, rule out warmup/caching/measurement artifacts, and confirm end-to-end relevance.
+Before measuring, write down which result would change the decision. Before trusting, reporting, or acting on any latency, throughput, memory, or benchmark number: identify the actual limiter, verify repeat runs, rule out warmup/caching/measurement artifacts, count errors, check that the work really happened, and confirm end-to-end relevance. If the spread between runs exceeds the effect, there is no result.
 
 ## Delegation and meta
 
