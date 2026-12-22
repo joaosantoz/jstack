@@ -3,7 +3,7 @@
 Resume prior work cleanly without redoing already-completed discovery or implementation.
 
 1. Locate the authoritative prior trail:
-   - First check `.local/` in the active worktree for a handoff created by `pause-safely`.
+   - First check `.local/` in every path from `git worktree list` for a handoff created by `pause-safely`.
    - Otherwise use the transcript or past conversation Joao points to. Never read unrelated workspaces. Summarize large transcripts in a read-only subagent (`Guard the Context Window`).
 2. Reconstruct real repo state directly: `git branch --show-current`, `git status --short`, `git log -n 5 --oneline`, and `git diff --stat <base>...HEAD`.
 3. Diff done vs pending against the prior plan or decision log (`.local/*.tsv`). Treat prior facts as authoritative starting context, but verify any inherited "tests pass" claim against current HEAD before building on it (`Prove It Works`).

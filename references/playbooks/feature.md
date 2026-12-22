@@ -12,10 +12,10 @@ Precondition: Joao explicitly requested implementation and blocking contract dec
    - Shared mutable state (split targets first; serialize only real invariants).
    - Smallest safe decomposition (if one worker is best, state why).
 4. Implement the smallest complete vertical slice (directly for tiny single-file edits, or delegated to an implementation subagent with exact file paths, data shape, style rules, and done predicate; use `arena` when multiple valid designs compete). Keep BFFs thin, put business logic in the owning service, and enforce ownership in the authoritative lookup.
-5. Add focused behavior tests covering happy paths, defaults, ownership boundaries, invalid inputs, unknown references, idempotency, and failure paths (`Test Behavior, Not Implementation`).
+5. Add focused behavior tests covering happy paths, defaults, ownership boundaries, invalid inputs, unknown references, idempotency, and failure paths (`Test Behavior, Not Implementation`). For permission, idempotency and other costly rules, break the guard, watch the test fail, then restore it. For retries or shared state, include a duplicate or overlapping run.
 6. Regenerate generated artifacts (OpenAPI clients, specs, enums) from their source. Never hand-edit generated files.
-7. Verify on the real surface (`Prove It Works`): repository formatter, narrow module unit tests, component/contract tests, module health/lint checks, and `git diff --check`. For a UI change, open the screen, use it and look at the result, including empty, failed and long content.
+7. Verify on the real surface (`Prove It Works`): repository formatter, narrow module unit tests, component/contract tests, module health/lint checks, and `git diff --check`. Then run the changed path as its user would, with `verify-app`. Tests alone do not replace this: if it can't run, report `NOT VERIFIED` and why. For a UI change, open the screen, use it and look at the result, including empty, failed and long content.
 8. If the design is risky or contested, run `interrogate` or `blast-radius`.
-9. Run `references/playbooks/mr-readiness.md`.
+9. Open `references/playbooks/mr-readiness.md` and follow it. The work is not done until its review gate returns a verdict.
 
-**Reply:** implemented outcome first, layers/files changed, principles that shaped decisions, exact validation outputs (passed/failed/skipped), and next local git commands if committing/pushing.
+**Reply:** implemented outcome first, layers/files changed, principles that shaped decisions, exact validation outputs (passed/failed/skipped), review gate verdict, MR brief, and next local git commands if committing/pushing.

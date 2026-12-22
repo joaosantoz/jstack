@@ -3,7 +3,7 @@
 Read-only review. Compare the complete branch or MR against its base unless Joao explicitly scopes it to one file, commit, or paragraph. Do not edit files unless asked.
 
 1. Read applicable `AGENTS.md` files and the requirement, ticket, or design doc.
-2. Inspect Git state, full diff (`git diff <base>...HEAD` plus working tree), callers, tests, migrations, and generated contracts.
+2. For an MR, fetch its head and review it in a detached worktree, removed afterwards. For local work, use `git diff --merge-base <base>` (committed, staged and unstaged) plus the untracked files listed by `git status --short`. Inspect Git state, the full diff, callers, tests, migrations, and generated contracts.
 3. Run the review gate (`references/roles.md`) in a fresh context on the full diff.
 4. For high-risk changes, shared primitives, or subtle diffs:
    - Run `blast-radius` to prove the one safety fact beyond grep.
