@@ -37,6 +37,6 @@ Some steps use the `jovic-voice` skill, `glab`, `gh` or an issue tracker connect
 
 ## Credits
 
-jstack is heavily based on [pstack](https://github.com/cursor/plugins/tree/main/pstack), by [Lauren Tan](https://x.com/poteto). The router, the playbooks, the named principles and many of the tactics started there. If you use Cursor or want the full toolkit, go to the original.
+jstack is heavily based on [pstack](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan ([@poteto](https://github.com/poteto)). The router, the playbooks, the named principles and many of the tactics started there. If you use Cursor or want the full toolkit, go to the original.
 
 Both projects use the MIT license.
