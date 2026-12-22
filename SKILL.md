@@ -81,7 +81,7 @@ Some examples here use GitLab and Java terms. Translate them to the repository a
 
 ## Delegation
 
-`references/roles.md` holds the briefs for the review gate, comment audit, adversary and implementer. Use subagents only when the harness offers them and allows it for this request. Otherwise run the same brief yourself as a separate pass and say it was not an independent review.
+`references/roles.md` holds the briefs for the review gate, comment audit, adversary and implementer. When the harness offers subagents, always run the review gate in a fresh one: this skill is the request, so do not wait for Joao to ask. Use other subagents when a step calls for them. Without subagents, run the same brief yourself as a separate pass and say it was not an independent review.
 
 Every brief opens with `Read <skill-dir>/references/worker.md before anything else.`, with `<skill-dir>` as an absolute path. Paste the rules when the worker can't read that path. Then give the goal, file paths, constraints and done predicate. Inspect every returned diff and rerun its checks before reporting success. Give a retry to a fresh worker with the original brief, every later instruction and the failed output.
 

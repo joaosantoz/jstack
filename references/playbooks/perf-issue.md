@@ -18,6 +18,6 @@ Tie every change to a vetted measurement. Never optimize from intuition alone.
    6. Optimize the hot path itself.
 4. Implement one hypothesis at a time (`Sequence Verifiable Units`), measuring before and after each change. Alternate at least 5 runs per side and report median and range. A gap inside the variation is "no measurable difference". An unknown limiter or an unequal setup is "inconclusive". Revert any change that fails to improve the metric or trades away correctness/accuracy.
 5. Verify tests, the module health check, and post-fix numbers under the exact same conditions as the baseline.
-6. Open `references/playbooks/mr-readiness.md` and follow it. The work is not done until its review gate returns a verdict.
+6. Open `references/playbooks/mr-readiness.md` and follow it, even when nobody asked for a commit or an MR. The work is not done until its review gate returns a verdict.
 
 **Reply:** baseline metric, post-fix metric, delta with sample count/conditions, identified limiter, verification output, review gate verdict, and MR brief.
