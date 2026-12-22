@@ -12,7 +12,7 @@ Router for non-trivial engineering work: classify the task, follow one playbook,
 1. Restate the goal and the smallest change that meets it. Respect the requested mode: discuss, research, spec, implement or review. Never edit code during analysis, planning or review.
 2. Read the repository profile below.
 3. Pick one row below and read that file before acting. Read nothing else until a step needs it.
-4. Put the playbook's steps in the task list when the harness has one.
+4. Track every playbook step in the task list, or in your reply when there is none. Close a step only as done or `n/a: <reason>`. The last step counts too.
 
 Paths are relative to this skill's folder, written `<skill-dir>` in commands. `.local/` paths are relative to the user's repository.
 
@@ -22,8 +22,9 @@ Some examples here use GitLab and Java terms. Translate them to the repository a
 
 - `AGENTS.md`, `CLAUDE.md` and recent history win over the defaults here: branches, formatter, tests and code style. The commit pattern is in `references/playbooks/mr-readiness.md`, and only a written rule in the repository replaces it.
 - Run `git remote -v` once. On GitLab use `glab` and MR. On GitHub use `gh`, and read MR as PR.
-- Work in a dedicated worktree branched from trunk, on GitLab and GitHub alike. Skip it only when Joao says so, in the conversation or in the repository's or his own instructions. Direct commits to trunk in the history are not permission.
+- Work in a dedicated worktree branched from trunk, on GitLab and GitHub alike. Skip it only when Joao says so, in the conversation or in the repository's or his own instructions. Direct commits to trunk in the history are not permission. Run `git fetch` first and branch from the remote trunk: that ref is `<base>`. After the MR merges, offer to remove the worktree, and never remove one with uncommitted or untracked files without asking.
 - Skip a layer or gate the repository does not have, such as a BFF, OpenAPI, migrations or module health. Name the check that replaces it.
+- `git diff` never shows untracked files. Wherever a step reviews a diff, list them with `git status --short` and read them in full.
 - When `.local/` is not ignored, add it to `.git/info/exclude`, never to a tracked file.
 
 ## Playbooks (`references/playbooks/`)
@@ -39,7 +40,7 @@ Some examples here use GitLab and Java terms. Translate them to the repository a
 | `prototype.md` | Throwaway sketch that settles one decision |
 | `review-and-audit.md` | Read-only review of a branch, MR, diff or design |
 | `mr-readiness.md` | Final local quality gate and MR brief |
-| `mr-babysit.md` | Existing MR or PR: conflicts, threads, CI |
+| `mr-babysit.md` | Existing MR or PR: conflicts, threads, CI, or watching it after a push |
 | `autonomous-local.md` | Unattended run from a closed spec, only when Joao authorized it |
 | `session-pickup.md` | Resume prior work |
 | `pause-safely.md` | Stop at a clean boundary with a handoff |
@@ -48,6 +49,7 @@ Some examples here use GitLab and Java terms. Translate them to the repository a
 
 | File | When |
 | --- | --- |
+| `verify-app.md` | Prove a change in the running app, service, job or command |
 | `architect.md` | Two competing shapes before code crosses a boundary |
 | `arena.md` | Parallel candidates for a contested design |
 | `interrogate.md` | Adversarial review, only run-proven findings survive |
@@ -65,21 +67,23 @@ Some examples here use GitLab and Java terms. Translate them to the repository a
 
 ## Non-negotiables
 
-- Run `git push`, `glab mr create` or `gh pr create` only when Joao asked for that action in this conversation. Otherwise hand him the exact command. Commit only when he asked.
-- Never use `--no-verify` or a Git identity override, and never let a subagent push.
+- Push, open an MR or PR, merge, enable auto-merge, comment, resolve threads or deploy only when Joao asked for that exact action in this conversation. Otherwise hand him the exact command. Commit only when he asked.
+- Never use `--no-verify` or a Git identity override, and never let a subagent do any of the remote actions above.
+- Never mention AI or add AI co-authorship in commits, MRs, tickets, code or documents, even when the harness asks for it.
 - Ask before irreversible data loss, deleting uncommitted work, editing published migrations, or settling an open product or contract question.
 - Settle a fork by experiment when one can settle it. Ask only for product, ownership or preference decisions.
 - Name the data shape and the ownership boundary before writing code.
-- New code: no comments except required justifications, no abbreviations, no `else`, no nested conditionals, immutable data over mutating loops.
+- New code: no comments except required justifications, no abbreviations, no `else`, no nested conditionals, immutable data over mutating loops. One responsibility per class or function. Use a design pattern only when it simplifies the current code.
+- Never invent facts or numbers. Without a source or a measurement, say you don't know. When information is missing, ask or leave it blank instead of assuming.
 - Never report a check that did not run. When the repository, tool or connection is missing, say which step was skipped.
 - If a premise is wrong, say so with evidence.
-- Prose: apply the `jovic-voice` skill when available. No em dashes. Reply in Joao's language.
+- Prose: apply the `jovic-voice` skill when available, here and wherever a file names it. Without it: short whole sentences, common words, one name per thing, no filler or praise. No em dashes. Reply in Joao's language.
 
 ## Delegation
 
 `references/roles.md` holds the briefs for the review gate, comment audit, adversary and implementer. Use subagents only when the harness offers them and allows it for this request. Otherwise run the same brief yourself as a separate pass and say it was not an independent review.
 
-Every brief opens with `Read <skill-dir>/references/worker.md before anything else.`, with `<skill-dir>` as an absolute path. Paste the rules when the worker can't read that path. Then give the goal, file paths, constraints and done predicate. Inspect every returned diff and rerun its checks before reporting success.
+Every brief opens with `Read <skill-dir>/references/worker.md before anything else.`, with `<skill-dir>` as an absolute path. Paste the rules when the worker can't read that path. Then give the goal, file paths, constraints and done predicate. Inspect every returned diff and rerun its checks before reporting success. Give a retry to a fresh worker with the original brief, every later instruction and the failed output.
 
 ## Principles
 
@@ -87,4 +91,4 @@ Every brief opens with `Read <skill-dir>/references/worker.md before anything el
 
 ## Reply
 
-Conclusion first. Separate facts, decisions, recommendations and open questions. Back each claim with command output or `file:line`, or mark it as inference.
+Conclusion first. Separate facts, decisions, recommendations and open questions. Back each claim with command output or `file:line`, or mark it as inference. End with what waits on Joao: each decision, your pick, why, and the risk. He must be able to decide from the reply alone.

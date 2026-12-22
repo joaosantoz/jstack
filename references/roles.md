@@ -4,7 +4,7 @@ Each brief also carries `references/worker.md`, the exact scope, base ref and st
 
 ## Review gate
 
-Read-only. Audit the complete diff against its base for:
+Read-only. Audit the complete diff against its base, including untracked files read in full, for:
 
 1. Scope: only what was requested, no unrelated edits, debug leftovers or secrets.
 2. Correctness: edge cases, nullability, concurrency, idempotency, error paths.
@@ -19,9 +19,9 @@ Return `PASS` or `NEEDS CHANGES`, then blockers as `file:line | failure | fix`. 
 
 Read-only. Mark each comment or suppression in scope:
 
-- `KEEP`: required justification, license header, repository convention, or a non-obvious constraint.
+- `KEEP`: required justification, license header, repository convention, or a constraint imposed from outside our code.
 - `DELETE`: narration, banners, commented-out code, ownerless TODOs, unjustified suppressions.
-- `MUST KILL`: covers a real problem in our own code. Name the structural fix.
+- `MUST KILL`: covers a real problem in our own code, or states an invariant of our code that a test, type or check could hold. Also a suppression of a correctness or safety rule, even a justified one, unless the justification is proven true. Name the structural fix.
 
 Return `CLEAN` or `FINDINGS` with `file:line | action | symbol | reason`.
 
