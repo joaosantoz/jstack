@@ -13,6 +13,8 @@ Open the task list with 4 phases: Frame, Fan out, Aggregate, Report.
    - Scoped edits or command-heavy verification per slice: an implementation subagent (each worker gets disjoint files or its own output file under `/tmp/jstack-swarm-<slug>/`).
 4. When auditing or testing a commit, include the exact commit SHA (`git rev-parse --short HEAD`) in every worker brief so results cannot mix heads.
 
+5. For measurements, fix the sample count, what one sample is and the order in the brief, and require them back. Race workers get identical briefs, and the report names the selection rule.
+
 ## Phase 2: Fan out
 
 Spawn all N workers in parallel in one turn. Keep fan-out bounded and sensible (typically 2-8 slices; batch larger sweeps).

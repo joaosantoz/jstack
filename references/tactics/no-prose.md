@@ -12,7 +12,7 @@ List every agent-facing `.md` file in scope with its byte count. Classify each c
 
 ## 2. Enforce first, then prune
 
-1. Delete duplicate and dead claims cleanly.
+1. Delete duplicate and dead claims cleanly. For a mechanically enforceable one, build the check, prove it fails on a violation, then delete the prose. Use `correct` when that is more than a small check.
 2. Never delete an operational, Git-safety, or security guardrail before real enforcing code exists and is verified on a violation.
 3. Move task-specific procedures out of always-on root files (`AGENTS.md`) into on-demand skills/references (`Guard the Context Window`).
 4. Tighten surviving prose through `jovic-voice` (short declarative sentences, tables over paragraphs, zero em dashes).

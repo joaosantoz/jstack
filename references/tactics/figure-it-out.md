@@ -26,7 +26,7 @@ Present the framing and get Joao's confirmation before editing code if the work 
 For each unit:
 1. State the hypothesis and make the smallest change.
 2. Verify against the real artifact (build wrapper, tests, scripts), never a self-report.
-3. Keep if verified; revert cleanly if it fails or regresses. After two failed attempts sharing one assumption, stop and apply `Attack the Premise`.
+3. Keep if verified; revert cleanly if it fails or regresses. Without permission to commit, save a patch in `.local/` after each verified unit so there is a point to return to. After two failed attempts sharing one assumption, stop and apply `Attack the Premise`.
 4. Label every unit verdict strictly: `VERIFIED`, `NOT VERIFIED`, or `INCONCLUSIVE` (inconclusive is never a pass).
 
 ## Phase D: Maintain the audit trail
@@ -38,6 +38,6 @@ Log every real decision, fork, revert, and unit verification via `show-me-your-w
 1. Verify the whole change against the Phase A done predicate.
 2. Run `no-comments` and the review gate, plus the "Attention" audit on the decision trail.
 3. If a recurring mistake surfaced during the run, propose encoding it structurally (`Encode Lessons in Structure` / `correct`).
-4. Stop locally (never push or submit MRs) and hand back exact git commands if committing/pushing.
+4. Stop locally unless Joao asked for the push in this conversation, and hand back exact git commands if committing/pushing.
 
 **Reply:** designed workflow, rigor level, `.local/` decision-trail path, verified results against the predicate, Attention flags, and open items.

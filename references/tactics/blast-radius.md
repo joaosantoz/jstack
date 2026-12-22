@@ -14,12 +14,13 @@ Push each safety-critical fact as far down this ladder as is cheap, and state ex
 
 ## Steps
 
-1. Inspect the full diff (`git diff <base>...HEAD` plus working tree): added, modified, and deleted symbols, defaults, serialization, SQL, and config.
+1. Inspect the full diff (`git diff --merge-base <base>` (committed, staged and unstaged) plus the untracked files listed by `git status --short`): added, modified, and deleted symbols, defaults, serialization, SQL, and config.
 2. Identify the one or two core facts the change's safety depends on (for example: "old saved files still open with the new parser" or "no existing row breaks the new constraint"). Spend most of your effort proving or refuting those facts.
 3. Search where static symbol grep stops:
    - Wire formats: JSON field names, OpenAPI schemas, generated clients, frontend consumers.
    - Persistence: PostgreSQL columns, defaults, constraints, nullability, existing rows, rollback compatibility across deploy order.
    - Reflection and dynamic loading: Spring/DI beans, `Class.forName`, `ServiceLoader`, serialized class names, and anything loaded by name from configuration.
+   - Dependencies and timing: source at the pinned version, local patches, transaction and async order, startup and shutdown.
    - Feature flags, scheduled jobs, async webhooks/queues, and downstream modules.
 4. Separate confirmed risks (with realistic likelihood, impact, and `file:line`) from checked-and-cleared areas. Never fabricate a caller or risk.
 5. Prove the core safety fact by running an existing test or a small targeted test/probe command and pasting the observed output.

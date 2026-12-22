@@ -16,6 +16,8 @@ Evaluate strictly in this order and stop at the highest feasible level:
 4. **Behavior test:** add a focused test that fails when the contract breaks and stays green on internal refactors.
 5. **Prose rule (last resort):** only for true judgment calls no code check can express.
 
+Present the table from section 4 and stop for Joao's approval.
+
 ## 3. Implement and prove
 
 For each approved fix:
@@ -24,6 +26,8 @@ For each approved fix:
 3. Delete any redundant prose rule that is now mechanically enforced (`Encode Lessons in Structure`).
 
 ## 4. Enforcement ledger
+
+With approval, keep `Rule | Enforced by` rows in the repository's instruction file. When a listed rule is broken again and nothing enforces it, raise it to the highest feasible level now. Remove the row once the mistake is impossible.
 
 Return a concise table pairing every mistake class with:
 `Mistake class | Evidence | Level chosen | Why higher level did not fit | Enforcing artifact | Proof run`

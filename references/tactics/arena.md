@@ -36,10 +36,10 @@ Read every candidate end to end yourself before reading the judge's pick. Score 
 
 Inspect losing candidates for 1-2 concrete wins worth porting into the base (edge case handled, cleaner type, sharper test). Fold grafts in manually under one coherent mental model (`Redesign from First Principles`); never paste incompatible styles together.
 - Strong convergence across candidates: note consensus and ship without grafting.
-- Wild divergence: Phase 1 was under-specified; tighten the framing instead of averaging incompatible designs.
+- Wild divergence: Phase 1 was under-specified; tighten the framing and rerun instead of averaging incompatible designs.
 
 ## Phase 6: Verify
 
-Verify the synthesized artifact on the real surface (`Prove It Works`: compile, tests, the module health check, the review gate). Clean up temporary worktrees if created.
+Verify the synthesized artifact on the real surface (`Prove It Works`: compile, tests, the module health check, the review gate). If it fails, return to Graft when a candidate already handled the case. Otherwise reframe and rerun, and do not patch over it. Clean up temporary worktrees if created.
 
 **Reply:** chosen base and why, rubric scorecard table, cross-judge verdict, concrete grafts ported (with source candidate), rejected ideas, and verification evidence.

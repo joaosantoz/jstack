@@ -24,18 +24,18 @@ Columns: `ts`, `phase`, `decision`, `why`, `evidence`, `result`.
 What to log: real forks chosen, completed units with verification proof, pivots or reverts with trigger, blockers discovered, and `start` rows whenever a new session resumes an existing log. Skip trivial reads.
 
 Rules:
-- Strictly append-only. Never edit or delete prior rows; supersede a wrong call with a new row.
+- Strictly append-only. Never edit or delete prior rows; supersede a wrong call with a new row. The one exception is repairing the format of a malformed row, without changing what it says.
 
 ## Audit and render
 
 Before handing back:
 1. Run `node <skill-dir>/scripts/decision-log.mjs audit <logfile>` to verify schema integrity, column counts, timestamps, and non-empty evidence pointers.
 2. Run `node <skill-dir>/scripts/decision-log.mjs render <logfile>` when inspecting in terminal.
-3. Cross-check your rows against what actually happened in this run (every claim must match an observed command or file; add any missing pivot or revert as a new row).
+3. Open every evidence pointer and confirm it shows what the row claims. The script only checks that the cell is filled. After a compacted or resumed session, check against this run's transcript when the harness keeps one, not memory. Add any missing pivot or revert as a new row.
 
 ## Cross-vendor Attention review
 
-Before final handback on substantial runs, have one read-only reviewer in a fresh context (another vendor when available) check the TSV and current diff stat. It flags:
+Before final handback on substantial runs, have one read-only reviewer in a fresh context (another vendor when available) check the TSV, the full diff and this run's transcript, or the saved check output when there is none. It names every verification it could not confirm, and flags:
 - decisions logged with weak or missing evidence;
 - verification steps skipped or overstated;
 - risky shortcuts, scope creep, or symptom guards.

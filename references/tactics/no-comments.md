@@ -4,7 +4,7 @@ Enforce Joao's zero-comment standard on new code and turn workaround comments in
 
 ## Scope
 
-Use the files or diff Joao named; otherwise use `git diff <base>...HEAD` plus unstaged/untracked changes in scope.
+Use the files or diff Joao named; otherwise use `git diff --merge-base <base>` (committed, staged and unstaged) plus the untracked files listed by `git status --short`, limited to the scope.
 
 ## Steps
 
