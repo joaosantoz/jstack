@@ -38,6 +38,6 @@ Log every real decision, fork, revert, and unit verification via `show-me-your-w
 1. Verify the whole change against the Phase A done predicate.
 2. Run `no-comments` and the review gate, plus the "Attention" audit on the decision trail.
 3. If a recurring mistake surfaced during the run, propose encoding it structurally (`Encode Lessons in Structure` / `correct`).
-4. Stop locally unless Joao asked for the push in this conversation, and hand back exact git commands if committing/pushing.
+4. Stop locally unless Joao asked for the push in the current task, and hand back exact git commands if committing/pushing.
 
 **Reply:** designed workflow, rigor level, `.local/` decision-trail path, verified results against the predicate, Attention flags, and open items.

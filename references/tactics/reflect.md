@@ -17,7 +17,7 @@ Extract durable, repeatable improvements from the current session and route each
    - It is NOT already stated clearly in the target skill or `AGENTS.md` (read the target file first!).
 4. Classify structural vs prose:
    - Anything a hook, script, checkstyle rule, or test can enforce belongs in **Structural backlog** (`correct`), not in more skill prose (`Encode Lessons in Structure`).
-5. Present three tables and **stop to wait for Joao's explicit approval** before modifying any file:
+5. Present three tables and **stop to wait for Joao's explicit approval** before modifying any file. In an unattended run, write the tables to `.local/reflect-<slug>.md` and mention the file:
    - **Accepted skill edits** (`Target skill file | Problem observed | Exact proposed change`)
    - **Structural backlog** (`Recurring issue | Recommended hook/script/test enforcement`)
    - **Rejected candidates** (`Observation | Why dropped`)

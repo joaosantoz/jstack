@@ -12,4 +12,4 @@ Stop at a clean boundary so a cold-start session can continue in seconds with ze
    - stale/historical docs and untouched workspace files to preserve.
 4. Verify no stray temporary files were left in tracked directories.
 
-**Reply:** current boundary, handoff file path, Git tree state, and the exact first instruction for the next session.
+**Reply:** current boundary, absolute paths of the worktree and the handoff file, Git tree state, and the exact first instruction for the next session.

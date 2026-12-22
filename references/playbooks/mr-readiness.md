@@ -19,7 +19,7 @@ Invoked at the end of implementation playbooks (`feature`, `bug-fix`, `refactori
    - `## Tradeoffs` (only rejected alternatives a reviewer would ask about)
    - `## Blast Radius`
    - `## Verification` (exact commands run and observed results)
-7. Stop locally unless Joao already asked for the push in this conversation. Give Joao the exact commands to run:
+7. Stop locally unless Joao already asked for the push in the current task. Give Joao the exact commands to run:
    - `cd <absolute-worktree-path>`
    - `git add <files>` and `git commit -m "<subject>"` first, naming each file, when work is uncommitted
    - `git push -u origin <branch> && glab mr create` on GitLab or `git push -u origin <branch> && gh pr create` on GitHub (new MR or PR), or `git push` / `git push --force-with-lease` (updating an existing MR).

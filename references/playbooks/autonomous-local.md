@@ -25,4 +25,4 @@ Precondition: Joao explicitly authorized unattended local execution ("run until 
    - Run `decision-log.mjs audit` and the **Attention** review from `show-me-your-work`.
 8. **Stop locally.** Never push or open an MR or PR from an unattended run, unless the kickoff asked for that exact action. Commit locally ONLY if Joao explicitly asked to commit in the kickoff. Otherwise leave the changes uncommitted, list them, and never discard or stash them to get a clean tree. Hand Joao the exact `cd`, commit when needed, and `git push`, `glab mr create` or `gh pr create` command.
 
-**Reply:** exit predicate and final verdict, slices/iterations completed vs reverted, `.local/` decision trail path, Attention flags, exact verification outputs, and exact `cd` + push/submit commands (or pause-safely handoff path if blocked).
+**Reply:** exit predicate and final verdict, absolute worktree path, slices/iterations completed vs reverted, `.local/` decision trail path, Attention flags, exact verification outputs, and exact `cd` + push/submit commands (or pause-safely handoff path if blocked).
