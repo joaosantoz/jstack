@@ -25,6 +25,21 @@ export function formatUtcTimestamp(date = new Date()) {
     return date.toISOString().replace(/\.\d{3}Z$/, "Z");
 }
 
+function isValidTimestamp(value) {
+    if (!ISO_TIMESTAMP_PATTERN.test(value)) {
+        return false;
+    }
+    const parsed = new Date(value);
+    return !Number.isNaN(parsed.getTime()) && formatUtcTimestamp(parsed) === value;
+}
+
+function closeLastLine(logFilePath) {
+    if (fs.readFileSync(logFilePath, "utf8").endsWith("\n")) {
+        return;
+    }
+    fs.appendFileSync(logFilePath, "\n", "utf8");
+}
+
 export function appendDecisionRow(logFilePath, fields, now = new Date()) {
     const directoryPath = path.dirname(logFilePath);
     if (directoryPath && directoryPath !== ".") {
@@ -34,6 +49,7 @@ export function appendDecisionRow(logFilePath, fields, now = new Date()) {
     if (needsHeader) {
         fs.appendFileSync(logFilePath, `${EXPECTED_HEADER.join("\t")}\n`, "utf8");
     }
+    closeLastLine(logFilePath);
     const timestamp = formatUtcTimestamp(now);
     const cells = [
         timestamp,
@@ -70,7 +86,7 @@ function auditSingleRow(row) {
         return errors;
     }
     const [timestamp, phase, decision, why, evidence, result] = row.cells;
-    if (!ISO_TIMESTAMP_PATTERN.test(timestamp)) {
+    if (!isValidTimestamp(timestamp)) {
         errors.push(`Line ${row.lineNumber}: invalid ISO8601 UTC timestamp "${timestamp}"`);
     }
     const requiredPairs = [
@@ -111,8 +127,10 @@ export function renderDecisionTable(rawText) {
     if (parsed.header.length === 0) {
         return "(empty decision log)";
     }
-    const allRows = [parsed.header, ...parsed.rows.map((row) => row.cells)];
-    const widths = EXPECTED_HEADER.map((_, columnIndex) =>
+    const header = ["row", ...parsed.header];
+    const rows = parsed.rows.map((row, index) => [String(index + 1), ...row.cells]);
+    const allRows = [header, ...rows];
+    const widths = header.map((_, columnIndex) =>
         Math.max(...allRows.map((cells) => (cells[columnIndex] ?? "").length))
     );
     const formatRow = (cells) =>
@@ -120,8 +138,8 @@ export function renderDecisionTable(rawText) {
             .map((width, columnIndex) => (cells[columnIndex] ?? "").padEnd(width))
             .join("  ");
     const separator = widths.map((width) => "-".repeat(width)).join("  ");
-    const body = parsed.rows.map((row) => formatRow(row.cells));
-    return [formatRow(parsed.header), separator, ...body].join("\n");
+    const body = rows.map(formatRow);
+    return [formatRow(header), separator, ...body].join("\n");
 }
 
 function printUsage() {
