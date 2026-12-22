@@ -2,7 +2,11 @@
 
 A rigorous engineering workflow for coding agents, packaged as one skill. It classifies the task, follows one playbook and checks the result against the real artifact.
 
-It is a personal skill: it names its owner, Joao, and carries his preferences for code style, worktrees and pushes. Fork it and change those to fit you.
+## Made for one person
+
+This skill is very tailored to how I work and to the tools I use every day. It calls me by name, Joao, and carries my rules for code style, worktrees, commits and pushes. I run my agents (Claude Code, Droid and Devin CLI) in [Herdr](https://herdr.dev), often as bots with [herdr-bots](https://github.com/joaosantoz/herdr-bots).
+
+It may not fit you as it is. Fork it, change the name and the rules, and keep what helps.
 
 ## Install
 
